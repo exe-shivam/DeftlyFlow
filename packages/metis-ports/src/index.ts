@@ -32,3 +32,4 @@ export * from './adapters/file-permissions.js';
 export * from './adapters/local-file-credential-store.js';
 export * from './adapters/helix-stub.js';
 export * from './adapters/capability-resolver.js';
+export * from './credential-policy.js';
