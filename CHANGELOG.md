@@ -1,5 +1,20 @@
 # Changelog
 
+## DeftlyFlow 1.0.0 - 2026-12-20
+
+Initial DeftlyFlow release by **Deftly Solutions** (Shivam Jaiswal), derived from `mindlynx-ai/metis` (`6a093265651c8d9cf8d509a7614eceb4586610e9`, Apache-2.0).
+
+### Added
+- `metis-core`: `security-headers.ts` (registered in `buildCoreServer()`), `api-rate-limit.ts`, `log-redactor.ts`, `rbac-policy.ts`, `workflow-diff.ts`, `workflow-promotion.ts`, `workspace-manager.ts`.
+- `metis-approvals`: `approval-links.ts` (HMAC-SHA256 time-limited single-use tokens), `approval-audit.ts`.
+- `metis-engine`: `preflight-validation.ts`, `retry-policy.ts`, `timeout-policy.ts`, `cancellation.ts`, `execution-timeline.ts`, `observability.ts`, `error-classifier.ts`.
+- `metis-nodes`: `sandbox-policy.ts`, `connector-sdk.ts`.
+- `metis-ports`: `credential-policy.ts`.
+- `metis-orchestrator`: `webhook-security.ts`, `failure-notifier.ts`.
+- Docs: `docs/UPSTREAM_AUDIT.md`, `docs/BASELINE_TESTS.md`, `docs/SECURITY_BASELINE.md`, `docs/ATTRIBUTION.md`, `docs/LICENSE_AUDIT.md`, `docs/THIRD_PARTY_NOTICES.md`, `docs/ARCHITECTURE.md`, `docs/SECURITY.md`, `docs/DEPLOYMENT.md`, `docs/WORKSPACES.md`, `docs/WORKFLOW_ENGINE.md`, `docs/API.md`, `docs/TESTING.md`, `docs/ROADMAP.md`, `docs/CONTRIBUTION_TRACKER.md`.
+
+---
+
 ## Unreleased
 
 Everything below is in `main` and in no published package. Metis has never been

@@ -1,4 +1,21 @@
-# Metis
+# DeftlyFlow
+
+**Reliable business workflows that survive failures.**
+
+DeftlyFlow is a standalone derivative of [Metis](https://github.com/mindlynx-ai/metis) (`Copyright 2026 Seillen Ltd`, Apache License 2.0, commit `6a093265651c8d9cf8d509a7614eceb4586610e9`), maintained by **Shivam Jaiswal** at **Deftly Solutions** (`https://github.com/exe-shivam/DeftlyFlow`).
+
+It preserves Metis's durable Temporal-backed execution engine, visual node-graph editor, SQLite/Postgres data gateway, and AES-256-GCM credential vault while adding verified DeftlyFlow modules for API security headers, sliding-window rate limiting, recursive log secret redaction, RBAC policies, workspace isolation, workflow diffing, immutable promotion/rollback snapshots, HMAC-signed approval links, approval audit trails, preflight validation, retry/timeout policy clamping, cooperative cancellation, execution timelines, workflow health analytics, error classification, sandbox policy enforcement, credential policy checks, connector SDK validation, webhook replay protection, and SSRF-safe failure notifications.
+
+See:
+- [docs/CONTRIBUTION_TRACKER.md](docs/CONTRIBUTION_TRACKER.md) - 27+ verified engineering contributions
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - Monorepo & module architecture
+- [docs/SECURITY.md](docs/SECURITY.md) - DeftlyFlow security model
+- [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md) & [docs/LICENSE_AUDIT.md](docs/LICENSE_AUDIT.md) - Apache-2.0 attribution & license audit
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/WORKSPACES.md](docs/WORKSPACES.md), [docs/WORKFLOW_ENGINE.md](docs/WORKFLOW_ENGINE.md), [docs/API.md](docs/API.md), [docs/TESTING.md](docs/TESTING.md), [docs/ROADMAP.md](docs/ROADMAP.md)
+
+---
+
+## Upstream Metis Overview
 
 Metis is an open-source workflow engine. You draw a flow of steps, run it, and
 watch every step as it happens. Under the hood it is durable: powered by
