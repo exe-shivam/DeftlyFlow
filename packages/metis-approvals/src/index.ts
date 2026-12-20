@@ -15,6 +15,8 @@
  */
 export * from './approval-decision.js';
 export * from './approval-node.js';
+export * from './approval-links.js';
+export * from './approval-audit.js';
 
 /**
  * The node-pack contract (see metis-cli/src/packs.ts). A runtime loads this
