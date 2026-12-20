@@ -24,3 +24,5 @@ export * from './relay-signature.js';
 export * from './connector-poller.js';
 export * from './outbound-webhooks.js';
 export * from './socket-hub.js';
+export * from './webhook-security.js';
+export * from './failure-notifier.js';
