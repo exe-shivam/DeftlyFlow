@@ -26,3 +26,11 @@ export * from './connector-registry.js';
 export * from './connector-node.js';
 export * from './connection-tester.js';
 export * from './register.js';
+export {
+  MAX_CODE_BYTES,
+  SANDBOX_MIN_TIMEOUT_MS,
+  clampSandboxTimeoutMs,
+  auditSandboxCode,
+  type SandboxAuditResult,
+} from './sandbox-policy.js';
+export * from './connector-sdk.js';
