@@ -40,6 +40,8 @@ import type {
 import { getCatalogue, listAllConnectors } from '@mindlynx/metis-catalogue';
 import { EntitlementsShim } from './entitlements.js';
 import { LoginRateLimit, type LoginLimitPolicy } from './login-rate-limit.js';
+import { registerSecurityHeaders } from './security-headers.js';
+import { registerApiRateLimit, type ApiRateLimitPolicy } from './api-rate-limit.js';
 import { registerErrorHandler } from './error-handler.js';
 import { registerWorkflowRoutes } from './workflow-routes.js';
 import { registerAuditRoutes } from './audit-routes.js';
@@ -113,6 +115,8 @@ export interface CoreDependencies {
    *  access log (request/response lines sit at info). METIS_LOG_LEVEL opens it
    *  up; a host embedding metis-core can pass its own stream instead. */
   logger?: FastifyServerOptions['logger'];
+  /** Optional API sliding-window rate limit policy applied across /api/* routes. */
+  apiRateLimit?: ApiRateLimitPolicy;
 }
 
 declare module 'fastify' {
@@ -128,6 +132,10 @@ export function buildCoreServer(deps: CoreDependencies): FastifyInstance {
     logger: deps.logger ?? { level: process.env.METIS_LOG_LEVEL ?? 'warn' },
   });
   registerErrorHandler(app);
+  registerSecurityHeaders(app);
+  if (deps.apiRateLimit) {
+    registerApiRateLimit(app, deps.apiRateLimit);
+  }
   const entitlements = deps.entitlements ?? new EntitlementsShim();
   (app as unknown as { metisIdentity: IdentityPort }).metisIdentity = deps.identity;
 
